@@ -382,6 +382,7 @@
   .danger:hover{background:rgba(248,113,113,.08)}
   .backup-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .backup-actions .btn{flex:1;min-width:120px}
+  #cloudSocialActions[hidden],#cloudCreateAccount[hidden],#cloudSignIn[hidden],#cloudSignOut[hidden]{display:none}
   .date-input{color-scheme:dark}
   body.light .date-input{color-scheme:light}
 
@@ -2099,6 +2100,33 @@
       <p class="feedback-note">Backups stay on this device. Keep one somewhere safe before resetting or moving to a new PC.</p>
     </div>
 
+    <div class="card" id="cloudSyncCard">
+      <h3>Cloud sync</h3>
+      <p class="hint">Sign in to save your PureStudy profile to your private cloud account and move it between devices. Cloud sync is manual: choose whether to save this device or load the cloud copy.</p>
+      <p class="feedback-note">Your profile includes tasks, journal entries, study stats, settings and mind map. It is stored in your account. Avoid putting private or sensitive details in it.</p>
+      <label class="feedback-label" for="cloudEmail">Email</label>
+      <input class="feedback-input" id="cloudEmail" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" />
+      <label class="feedback-label" for="cloudPassword">Password</label>
+      <input class="feedback-input" id="cloudPassword" type="password" maxlength="128" autocomplete="current-password" placeholder="Your account password" />
+      <div class="backup-actions" style="margin-top:10px">
+        <button type="button" class="btn small" id="cloudCreateAccount">Create account</button>
+        <button type="button" class="btn primary small" id="cloudSignIn">Sign in</button>
+        <button type="button" class="btn small" id="cloudSignOut" hidden>Sign out</button>
+      </div>
+      <div class="backup-actions" id="cloudSocialActions" style="margin-top:8px">
+        <button type="button" class="btn small" id="cloudGoogle">Continue with Google</button>
+        <button type="button" class="btn small" id="cloudGithub">Continue with GitHub</button>
+        <button type="button" class="btn small" id="cloudApple">Continue with Apple</button>
+        <button type="button" class="btn small" id="cloudMicrosoft">Continue with Microsoft</button>
+      </div>
+      <p class="feedback-note">Google, GitHub, Apple and Microsoft sign-in need to be enabled in Supabase first. Social sign-in is for the browser version.</p>
+      <div class="backup-actions" style="margin-top:8px">
+        <button type="button" class="btn small" id="cloudSave" disabled>Save this device to cloud</button>
+        <button type="button" class="btn small" id="cloudLoad" disabled>Load cloud profile</button>
+      </div>
+      <p class="feedback-note" id="cloudStatus" role="status" aria-live="polite">Cloud sync needs an internet connection. Local saving works without it.</p>
+    </div>
+
     <div class="card">
       <h3>About</h3>
       <p class="hint" style="margin:0 0 8px">PureStudy 2.4 · Made by <b>Othzzzy (Othmane)</b>.</p>
@@ -2214,6 +2242,7 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
   "use strict";
@@ -4146,6 +4175,208 @@
     } catch (e) {
       skipUnloadSave = false;
       toast("Couldn't save the backup. Your current data is unchanged.");
+    }
+  }
+
+  /* ============================ cloud profile ============================ */
+  const CLOUD_URL = "https://dvtztpqrkpatldcdnlrk.supabase.co";
+  const CLOUD_PUBLISHABLE_KEY = "sb_publishable_SIV8AJIxvb233XuOM3NDWg_nn-eVtDn";
+  let cloudClient = null;
+  let cloudUser = null;
+  let cloudBusy = false;
+
+  function cloudStatus(message) {
+    const status = $("cloudStatus");
+    if (status) status.textContent = message;
+  }
+
+  function paintCloudControls() {
+    const ready = !!cloudClient;
+    const signedIn = !!cloudUser;
+    $("cloudCreateAccount").hidden = signedIn;
+    $("cloudSignIn").hidden = signedIn;
+    $("cloudSignOut").hidden = !signedIn;
+    $("cloudCreateAccount").disabled = !ready || signedIn || cloudBusy;
+    $("cloudSignIn").disabled = !ready || signedIn || cloudBusy;
+    $("cloudSignOut").disabled = !ready || !signedIn || cloudBusy;
+    ["cloudGoogle", "cloudGithub", "cloudApple", "cloudMicrosoft"].forEach(id => {
+      $(id).disabled = !ready || signedIn || cloudBusy;
+    });
+    $("cloudSocialActions").hidden = signedIn || !!window.focusApp;
+    $("cloudSave").disabled = !ready || !signedIn || cloudBusy;
+    $("cloudLoad").disabled = !ready || !signedIn || cloudBusy;
+    $("cloudEmail").disabled = signedIn || cloudBusy;
+    $("cloudPassword").disabled = signedIn || cloudBusy;
+  }
+
+  async function withCloudBusy(action) {
+    if (cloudBusy) return;
+    cloudBusy = true;
+    paintCloudControls();
+    try { await action(); }
+    finally { cloudBusy = false; paintCloudControls(); }
+  }
+
+  function getCloudCredentials() {
+    const email = $("cloudEmail").value.trim();
+    const password = $("cloudPassword").value;
+    if (!email || !password) {
+      cloudStatus("Enter your email and password first.");
+      return null;
+    }
+    return { email, password };
+  }
+
+  function cloudSnapshot() {
+    const snapshot = JSON.parse(JSON.stringify(S));
+    if (snapshot.timer) {
+      if (S.timer.running) snapshot.timer.remaining = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+      snapshot.timer.running = false;
+    }
+    return snapshot;
+  }
+
+  async function saveCloudProfile() {
+    if (!cloudUser) return;
+    await withCloudBusy(async () => {
+      cloudStatus("Checking your cloud profile…");
+      const { data: existing, error: readError } = await cloudClient
+        .from("cloud_profiles").select("user_id, updated_at").eq("user_id", cloudUser.id).maybeSingle();
+      if (readError) throw readError;
+      if (existing) {
+        const updated = existing.updated_at ? new Date(existing.updated_at).toLocaleString() : "unknown time";
+        if (!confirm(`Replace your cloud profile (last saved ${updated}) with this device's profile?`)) {
+          cloudStatus("Cloud profile was left unchanged.");
+          return;
+        }
+      } else if (!confirm("Save this device's PureStudy profile to your private cloud account?")) {
+        cloudStatus("Nothing was uploaded.");
+        return;
+      }
+      const { error } = await cloudClient.from("cloud_profiles").upsert({
+        user_id: cloudUser.id,
+        state: cloudSnapshot(),
+        updated_at: new Date().toISOString()
+      }, { onConflict: "user_id" });
+      if (error) throw error;
+      cloudStatus(`Saved this device to your cloud account at ${new Date().toLocaleTimeString()}.`);
+    }).catch(error => cloudStatus(`Could not save to cloud: ${error.message || "check your connection and table setup"}`));
+  }
+
+  async function loadCloudProfile() {
+    if (!cloudUser) return;
+    await withCloudBusy(async () => {
+      cloudStatus("Loading your cloud profile…");
+      const { data, error } = await cloudClient.from("cloud_profiles")
+        .select("state, updated_at").eq("user_id", cloudUser.id).maybeSingle();
+      if (error) throw error;
+      if (!data) {
+        cloudStatus("There is no saved cloud profile yet. Use “Save this device to cloud” first.");
+        return;
+      }
+      if (!data.state || typeof data.state !== "object" || Array.isArray(data.state)) {
+        cloudStatus("The saved cloud profile could not be read.");
+        return;
+      }
+      const updated = data.updated_at ? new Date(data.updated_at).toLocaleString() : "unknown time";
+      if (!confirm(`Load the cloud profile saved ${updated}? This replaces the profile on this device. Export a backup first if you may need the current one.`)) {
+        cloudStatus("This device's profile was left unchanged.");
+        return;
+      }
+      try {
+        localStorage.setItem(KEY, JSON.stringify(deepMerge(defaults(), data.state)));
+        skipUnloadSave = true;
+        location.reload();
+      } catch (error) {
+        skipUnloadSave = false;
+        throw error;
+      }
+    }).catch(error => cloudStatus(`Could not load from cloud: ${error.message || "check your connection and table setup"}`));
+  }
+
+  function initCloudSync() {
+    $("cloudCreateAccount").addEventListener("click", () => {
+      const credentials = getCloudCredentials();
+      if (!credentials) return;
+      withCloudBusy(async () => {
+        cloudStatus("Creating your account…");
+        const { data, error } = await cloudClient.auth.signUp({
+          ...credentials,
+          options: { emailRedirectTo: "https://xylocrypt.github.io/purestudy-releases/app/" }
+        });
+        if (error) throw error;
+        $("cloudPassword").value = "";
+        if (data.session) {
+          cloudUser = data.user;
+          cloudStatus("Account created and signed in. Choose whether to save this device or load a cloud profile.");
+        } else {
+          cloudStatus("Account created. Check your email for a confirmation link, then sign in here.");
+        }
+      }).catch(error => cloudStatus(`Could not create account: ${error.message || "please try again"}`));
+    });
+    $("cloudSignIn").addEventListener("click", () => {
+      const credentials = getCloudCredentials();
+      if (!credentials) return;
+      withCloudBusy(async () => {
+        cloudStatus("Signing in…");
+        const { data, error } = await cloudClient.auth.signInWithPassword(credentials);
+        if (error) throw error;
+        cloudUser = data.user;
+        $("cloudPassword").value = "";
+        cloudStatus("Signed in. Choose whether to save this device or load a cloud profile.");
+      }).catch(error => cloudStatus(`Could not sign in: ${error.message || "please check your email and password"}`));
+    });
+    $("cloudSignOut").addEventListener("click", () => {
+      withCloudBusy(async () => {
+        const { error } = await cloudClient.auth.signOut();
+        if (error) throw error;
+        cloudUser = null;
+        cloudStatus("Signed out. Your profile remains saved on this device.");
+      }).catch(error => cloudStatus(`Could not sign out: ${error.message || "please try again"}`));
+    });
+    $("cloudSave").addEventListener("click", saveCloudProfile);
+    $("cloudLoad").addEventListener("click", loadCloudProfile);
+    const startOAuth = (provider, label, scopes) => withCloudBusy(async () => {
+      cloudStatus(`Opening ${label} sign-in…`);
+      const { error } = await cloudClient.auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo: "https://xylocrypt.github.io/purestudy-releases/app/",
+          ...(scopes ? { scopes } : {})
+        }
+      });
+      if (error) throw error;
+    }).catch(error => cloudStatus(`Couldn't start ${label} sign-in: ${error.message || "enable this provider in Supabase first"}`));
+    $("cloudGoogle").addEventListener("click", () => startOAuth("google", "Google"));
+    $("cloudGithub").addEventListener("click", () => startOAuth("github", "GitHub"));
+    $("cloudApple").addEventListener("click", () => startOAuth("apple", "Apple"));
+    $("cloudMicrosoft").addEventListener("click", () => startOAuth("azure", "Microsoft", "email"));
+
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+      cloudStatus("Cloud sync couldn't load while offline. Your local profile still works; reconnect and reload to use cloud sync.");
+      paintCloudControls();
+      return;
+    }
+    try {
+      cloudClient = window.supabase.createClient(CLOUD_URL, CLOUD_PUBLISHABLE_KEY);
+      cloudClient.auth.onAuthStateChange((_event, session) => {
+        cloudUser = session && session.user ? session.user : null;
+        paintCloudControls();
+        if (cloudUser) cloudStatus(`Signed in as ${cloudUser.email || "your account"}. Cloud changes happen only when you choose Save or Load.`);
+        else cloudStatus("Sign in to use private cloud sync. Your local profile stays on this device.");
+      });
+      paintCloudControls();
+      cloudClient.auth.getSession().then(({ data, error }) => {
+        if (error) throw error;
+        cloudUser = data.session && data.session.user ? data.session.user : null;
+        paintCloudControls();
+        if (cloudUser) cloudStatus(`Signed in as ${cloudUser.email || "your account"}. Cloud changes happen only when you choose Save or Load.`);
+        else cloudStatus("Sign in to use private cloud sync. Your local profile stays on this device.");
+      }).catch(error => cloudStatus(`Couldn't restore your sign-in: ${error.message || "sign in again"}`));
+    } catch (error) {
+      cloudClient = null;
+      paintCloudControls();
+      cloudStatus(`Cloud sync is unavailable: ${error.message || "reconnect and reload"}`);
     }
   }
 
@@ -6678,6 +6909,7 @@
   bindAppearance();
   applyAppearance();
   initOnboarding();
+  initCloudSync();
   markActive();
   save();
 })();
