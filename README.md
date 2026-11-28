@@ -1,16 +1,16 @@
 # PureStudy — Study Timer
 
-PureStudy is a cozy offline study timer for Windows, the web, and Chrome/Edge. Version 2.3 adds a priority to-do list, task-linked focus blocks, an exam countdown, an offline study coach, pet-specific treats, and JSON backup/restore — alongside the timer, XP, streaks, eight customizable study buddies, study music, error journal, and mind map.
+PureStudy is a cozy offline study timer for Windows, the web, and Chrome/Edge. Version 2.4 adds subject-linked tasks, a timed daily study planner, focus time by subject, and richer JSON backups — alongside the timer, XP, streaks, eight customizable study buddies, study music, error journal, and mind map.
 
-**Website:** [PureStudy landing page](https://html.cafe/x8efb4c95) - a visual tour of the timer, buddies and 2.3 features.
+**Website:** [PureStudy landing page](https://html.cafe/x14a8b833) — a visual tour of the timer, buddies and latest features.
 
-## Download PureStudy 2.3
+## Download PureStudy 2.4
 
-- **Windows installer + release notes (ZIP)**: [PureStudy-Windows-v2.3.zip](https://github.com/xylocrypt/purestudy-releases/releases/download/v2.3/PureStudy-Windows-v2.3.zip)
-- **Installer only**: [PureStudy-Setup.exe](https://github.com/xylocrypt/purestudy-releases/releases/download/v2.3/PureStudy-Setup.exe)
-- **Portable, no install**: [PureStudy.exe](https://github.com/xylocrypt/purestudy-releases/releases/download/v2.3/PureStudy.exe)
-- **Checksums**: [SHA256SUMS.txt](https://github.com/xylocrypt/purestudy-releases/releases/download/v2.3/SHA256SUMS.txt)
-- **Release page**: [PureStudy v2.3](https://github.com/xylocrypt/purestudy-releases/releases/tag/v2.3)
+- **Windows installer + release notes (ZIP)**: [PureStudy-Windows-v2.4.zip](https://github.com/xylocrypt/purestudy-releases/releases/download/v2.4/PureStudy-Windows-v2.4.zip)
+- **Installer only**: [PureStudy-Setup.exe](https://github.com/xylocrypt/purestudy-releases/releases/download/v2.4/PureStudy-Setup.exe)
+- **Portable, no install**: [PureStudy.exe](https://github.com/xylocrypt/purestudy-releases/releases/download/v2.4/PureStudy.exe)
+- **Checksums**: [SHA256SUMS.txt](https://github.com/xylocrypt/purestudy-releases/releases/download/v2.4/SHA256SUMS.txt)
+- **Release page**: [PureStudy v2.4](https://github.com/xylocrypt/purestudy-releases/releases/tag/v2.4)
 - **All releases**: [purestudy-releases](https://github.com/xylocrypt/purestudy-releases/releases)
 
 ## Browser extension for Chrome and Edge
