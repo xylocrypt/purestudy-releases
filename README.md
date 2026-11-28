@@ -2,7 +2,7 @@
 
 PureStudy is a cozy offline study timer for Windows, the web, and Chrome/Edge. Version 2.4 adds subject-linked tasks, a timed daily study planner, focus time by subject, and richer JSON backups — alongside the timer, XP, streaks, eight customizable study buddies, study music, error journal, and mind map.
 
-**Website:** [PureStudy landing page](https://html.cafe/x14a8b833) — a visual tour of the timer, buddies and latest features.
+**Website:** [PureStudy landing page](https://xylocrypt.github.io/purestudy-releases/) — a visual tour of the timer, buddies and latest features.
 
 ## Download PureStudy 2.4
 
@@ -28,7 +28,7 @@ No host permissions, content scripts, or network requests. Study data stays on y
 
 ## Browser version
 
-Open the [PureStudy web app](https://html.cafe/x9c385582) on desktop or mobile. The web app is a single self-contained HTML file and saves to the browser's local storage.
+Open the [PureStudy web app](https://xylocrypt.github.io/purestudy-releases/app/) on desktop or mobile. The web app is a single self-contained HTML file and saves to the browser's local storage.
 
 ## Notes
 
