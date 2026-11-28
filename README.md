@@ -30,6 +30,8 @@ No host permissions, content scripts, or network requests. Study data stays on y
 
 Open the [PureStudy web app](https://xylocrypt.github.io/purestudy-releases/app/) on desktop or mobile. The web app is a single self-contained HTML file and saves to the browser's local storage.
 
+For the best view and roomiest workspace, download the Windows desktop version above. The browser app remains a handy option on phones.
+
 ## Notes
 
 The Windows build is unsigned. Right-click the downloaded ZIP → **Properties → Unblock → Apply** before extracting, or click **More info → Run anyway** if SmartScreen appears. A code-signing certificate is the only permanent fix.

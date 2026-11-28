@@ -1398,6 +1398,17 @@
   body.immersive.light .timer-tool{background:rgba(255,255,255,.65)}
   body.immersive .mini-btn{display:none}
 
+  .desktop-promo{
+    align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;
+    border:1px solid var(--accent-line);border-radius:14px;background:var(--accent-soft);
+    color:var(--muted);font-size:13px;line-height:1.45;
+  }
+  .desktop-promo[hidden]{display:none!important}
+  .desktop-promo-copy{min-width:0}
+  .desktop-promo-copy strong{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
+  .desktop-promo a{flex:none;color:var(--accent);font-size:13px;font-weight:750;text-decoration:none}
+  .desktop-promo a:hover{text-decoration:underline}
+
   /* Larger, clearer controls and text on phones. */
   @media (max-width:620px){
     body{font-size:15px;padding:14px 14px calc(26px + env(safe-area-inset-bottom));--muted2:#91a1b4}
@@ -1571,6 +1582,14 @@
       <div class="pill streak" title="Day streak"><span class="ico">▲</span><span id="streakPill">0</span></div>
     </div>
   </header>
+
+  <aside class="desktop-promo" id="desktopPromo" aria-label="PureStudy desktop version" hidden>
+    <div class="desktop-promo-copy">
+      <strong>Want the best view?</strong>
+      For a roomier workspace and the full desktop layout, try PureStudy for Windows.
+    </div>
+    <a href="https://github.com/xylocrypt/purestudy-releases/releases/tag/v2.4" target="_blank" rel="noopener">Get it →</a>
+  </aside>
 
   <nav class="tabs">
     <button class="tab active" data-tab="focus">Focus</button>
@@ -6631,6 +6650,15 @@
     el.musicVolText.textContent = S.settings.musicVolume + "%";
     paintJournal();
     paintBackupStatus();
+  }
+
+  const desktopPromo = $("desktopPromo");
+  if (desktopPromo) {
+    const compactView = window.matchMedia("(max-width:999px)");
+    const updateDesktopPromo = () => { desktopPromo.hidden = !!window.focusApp || !compactView.matches; };
+    updateDesktopPromo();
+    if (compactView.addEventListener) compactView.addEventListener("change", updateDesktopPromo);
+    else compactView.addListener(updateDesktopPromo);
   }
 
   rollDay();
