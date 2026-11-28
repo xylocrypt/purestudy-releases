@@ -589,6 +589,12 @@
   @media (prefers-reduced-motion:reduce){
     .dial,.ring-fg,.dial-inner{animation:none!important}
     .dial::before,.dial::after{display:none!important}
+    #onboarding.entry-open .entry-aside,#onboarding.entry-open .entry-form,
+    #onboarding.entry-open .entry-provider,.entry-provider-icon{animation:none!important}
+    .entry-provider,.entry-provider-icon svg,.cloud-provider,.cloud-provider .brand-icon{transition:none!important}
+    .entry-provider:hover,.cloud-provider:hover{transform:none!important}
+    #welcomeGoogle:hover .entry-provider-icon svg,#welcomeGithub:hover .entry-provider-icon svg,
+    .cloud-provider:hover .brand-icon{transform:none!important}
   }
 
   .field select{
@@ -1088,11 +1094,31 @@
   .entry-mode.active{background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.16)}
   .entry-social{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   #welcomeSocialActions[hidden]{display:none}
-  .entry-provider{display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:var(--card2);color:var(--text);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
-  .entry-provider:hover{border-color:var(--accent-line);background:var(--accent-soft);transform:translateY(-1px)}
+  .entry-provider{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:var(--card2);color:var(--text);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;transition:border-color .2s,transform .2s,background .2s,box-shadow .2s}
+  .entry-provider:hover{border-color:var(--accent-line);background:var(--card);transform:translateY(-2px);box-shadow:0 8px 22px -14px var(--accent-line)}
+  .entry-provider:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .entry-provider:disabled{opacity:.5;cursor:not-allowed;transform:none}
   .entry-provider-icon{display:grid;place-items:center;width:20px;height:20px;flex:none;font-size:13px;font-weight:900}
   .entry-provider-icon.google{color:#4285f4}.entry-provider-icon.github{color:var(--text)}.entry-provider-icon.apple{color:var(--text)}
+  .entry-provider-icon svg{display:block;width:19px;height:19px;transition:transform .24s cubic-bezier(.2,.8,.2,1),filter .24s}
+  #welcomeGoogle:hover .entry-provider-icon svg{transform:rotate(10deg) scale(1.13);filter:drop-shadow(0 2px 5px rgba(66,133,244,.3))}
+  #welcomeGithub:hover .entry-provider-icon svg{transform:rotate(-8deg) scale(1.13);filter:drop-shadow(0 2px 5px rgba(120,130,150,.35))}
+  #welcomeGoogle:hover .entry-provider-icon{animation:provider-pop .4s ease}
+  #welcomeGithub:hover .entry-provider-icon{animation:provider-pop .4s ease reverse}
+  @keyframes provider-pop{0%,100%{transform:translateY(0)}45%{transform:translateY(-3px)}}
+  @keyframes entry-panel-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes entry-provider-in{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+  #onboarding.entry-open.show .entry-aside{animation:entry-panel-in .48s cubic-bezier(.2,.75,.25,1) both}
+  #onboarding.entry-open.show .entry-form{animation:entry-panel-in .5s .05s cubic-bezier(.2,.75,.25,1) both}
+  #onboarding.entry-open.show .entry-provider{animation:entry-provider-in .4s cubic-bezier(.2,.75,.25,1) both}
+  #onboarding.entry-open.show .entry-provider:nth-child(1){animation-delay:.08s}
+  #onboarding.entry-open.show .entry-provider:nth-child(2){animation-delay:.14s}
+  #onboarding.entry-open.show .entry-provider:nth-child(3){animation-delay:.20s}
+  #onboarding.entry-open.show .entry-provider:nth-child(4){animation-delay:.26s}
+  .cloud-provider{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .cloud-provider .brand-icon{width:16px;height:16px;flex:none;transition:transform .22s}
+  .cloud-provider:hover .google-brand{transform:rotate(9deg) scale(1.12)}
+  .cloud-provider:hover .github-brand{transform:rotate(-7deg) scale(1.12)}
   .entry-provider-icon.apple svg{width:16px;height:16px;fill:currentColor}
   .entry-provider-note{margin:7px 0 0;color:var(--muted2);font-size:9px;line-height:1.35}
   .entry-microsoft-icon{display:grid;grid-template-columns:repeat(2,7px);grid-template-rows:repeat(2,7px);gap:2px;width:16px;height:16px}
@@ -2180,8 +2206,8 @@
         <button type="button" class="btn small" id="cloudSignOut" hidden>Sign out</button>
       </div>
       <div class="backup-actions" id="cloudSocialActions" style="margin-top:8px">
-        <button type="button" class="btn small" id="cloudGoogle">Continue with Google</button>
-        <button type="button" class="btn small" id="cloudGithub">Continue with GitHub</button>
+        <button type="button" class="btn small cloud-provider" id="cloudGoogle"><svg class="brand-icon google-brand" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.78-.07-1.53-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v2.98h3.87c2.27-2.09 3.57-5.17 3.57-8.62Z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.08 7.95-2.93l-3.87-2.98c-1.08.72-2.45 1.14-4.08 1.14-3.14 0-5.8-2.12-6.75-4.97H1.25v3.07A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.25 14.26A7.2 7.2 0 0 1 4.88 12c0-.78.13-1.54.37-2.26V6.67H1.25A12 12 0 0 0 0 12c0 1.93.46 3.75 1.25 5.33l4-3.07Z"/><path fill="#EA4335" d="M12 4.77c1.77 0 3.35.61 4.6 1.82l3.45-3.45C17.95 1.18 15.24 0 12 0A12 12 0 0 0 1.25 6.67l4 3.07C6.2 6.89 8.86 4.77 12 4.77Z"/></svg>Continue with Google</button>
+        <button type="button" class="btn small cloud-provider" id="cloudGithub"><svg class="brand-icon github-brand" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.31-3.75-1.31-.5-1.3-1.23-1.65-1.23-1.65-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.98 1.69 2.56 1.2 3.19.92.1-.71.39-1.2.7-1.48-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.14-2.97-.12-.28-.5-1.41.1-2.93 0 0 .93-.3 3.05 1.13a10.6 10.6 0 0 1 5.56 0c2.12-1.44 3.05-1.13 3.05-1.13.6 1.52.22 2.65.11 2.93.71.77 1.13 1.76 1.13 2.97 0 4.27-2.6 5.21-5.08 5.49.4.34.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>Continue with GitHub</button>
         <button type="button" class="btn small" id="cloudApple">Continue with Apple</button>
         <button type="button" class="btn small" id="cloudMicrosoft">Continue with Microsoft</button>
       </div>
@@ -2246,9 +2272,9 @@
             <button type="button" class="entry-mode" id="welcomeModeSignin" aria-pressed="false">Sign in</button>
           </div>
           <div class="entry-social" id="welcomeSocialActions">
-            <button type="button" class="entry-provider" id="welcomeGoogle"><span class="entry-provider-icon google" aria-hidden="true">G</span>Google</button>
+            <button type="button" class="entry-provider" id="welcomeGoogle"><span class="entry-provider-icon google" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.78-.07-1.53-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v2.98h3.87c2.27-2.09 3.57-5.17 3.57-8.62Z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.08 7.95-2.93l-3.87-2.98c-1.08.72-2.45 1.14-4.08 1.14-3.14 0-5.8-2.12-6.75-4.97H1.25v3.07A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.25 14.26A7.2 7.2 0 0 1 4.88 12c0-.78.13-1.54.37-2.26V6.67H1.25A12 12 0 0 0 0 12c0 1.93.46 3.75 1.25 5.33l4-3.07Z"/><path fill="#EA4335" d="M12 4.77c1.77 0 3.35.61 4.6 1.82l3.45-3.45C17.95 1.18 15.24 0 12 0A12 12 0 0 0 1.25 6.67l4 3.07C6.2 6.89 8.86 4.77 12 4.77Z"/></svg></span>Google</button>
             <button type="button" class="entry-provider" id="welcomeMicrosoft"><span class="entry-microsoft-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Microsoft</button>
-            <button type="button" class="entry-provider" id="welcomeGithub"><span class="entry-provider-icon github" aria-hidden="true">GH</span>GitHub</button>
+            <button type="button" class="entry-provider" id="welcomeGithub"><span class="entry-provider-icon github" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.31-3.75-1.31-.5-1.3-1.23-1.65-1.23-1.65-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.98 1.69 2.56 1.2 3.19.92.1-.71.39-1.2.7-1.48-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.14-2.97-.12-.28-.5-1.41.1-2.93 0 0 .93-.3 3.05 1.13a10.6 10.6 0 0 1 5.56 0c2.12-1.44 3.05-1.13 3.05-1.13.6 1.52.22 2.65.11 2.93.71.77 1.13 1.76 1.13 2.97 0 4.27-2.6 5.21-5.08 5.49.4.34.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></span>GitHub</button>
             <button type="button" class="entry-provider" id="welcomeApple"><span class="entry-provider-icon apple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.4 1.5c0 1.2-.4 2.2-1.2 3.1-.9 1-2 1.5-3.3 1.5-.1-1.1.4-2.2 1.2-3.1.9-.9 2.4-1.6 3.3-1.5ZM20.4 17.7c-.6 1.3-.9 1.9-1.6 3-1.1 1.6-2.5 3.5-4.4 3.5-1.6 0-2-1-4.2-1s-2.7 1.1-4.3 1C4.1 24.2 2.7 22.4 1.7 20.8c-3-4.4-3.4-9.6-1.5-12.4C1.5 6.4 3.6 5.2 5.6 5.2c2 0 3.3 1 4.9 1s2.6-1 4.9-1c1.8 0 3.7 1 5 2.6-4.4 2.4-3.7 8.6 0 9.9Z"/></svg></span>Apple</button>
           </div>
           <p class="entry-provider-note">Social sign-in works after the app owner enables providers in Supabase.</p>
