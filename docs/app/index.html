@@ -1058,6 +1058,72 @@
     background:var(--card);border:1px solid var(--line);border-radius:24px;
     padding:25px;box-shadow:0 30px 90px -30px rgba(0,0,0,.72);
   }
+  #onboarding.entry-open .onboard-card{width:min(900px,100%);padding:0;overflow:auto}
+  #onboarding.entry-open .onboard-brand{display:none}
+  .entry-layout{display:grid;grid-template-columns:.9fr 1.1fr;min-height:570px}
+  .entry-aside{
+    position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+    padding:34px;background:
+      radial-gradient(420px 360px at 5% 0%,var(--accent-soft),transparent 70%),
+      linear-gradient(155deg,var(--card2),var(--card));border-right:1px solid var(--line);
+  }
+  .entry-aside::after{content:"";position:absolute;width:250px;height:250px;right:-80px;bottom:-105px;border:1px solid var(--accent-line);border-radius:50%;box-shadow:0 0 0 30px var(--accent-soft),0 0 0 68px rgba(255,255,255,.015);pointer-events:none}
+  .entry-brand{display:flex;align-items:center;gap:11px;position:relative;z-index:1}
+  .entry-brand .mark{width:46px;height:46px;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px -12px rgba(0,0,0,.75)}
+  .entry-brand .mark svg{display:block;width:46px;height:46px}
+  .entry-brand b{display:block;color:var(--text);font-size:16px;letter-spacing:.15px}
+  .entry-brand small{display:block;margin-top:3px;color:var(--muted2);font-size:9px;font-weight:800;letter-spacing:1.8px}
+  .entry-aside-copy{position:relative;z-index:1;margin:38px 0}
+  .entry-aside-copy .onboard-kicker{display:block;margin-bottom:13px}
+  .entry-aside-copy h2{max-width:8ch;margin:0;color:var(--text);font-size:clamp(34px,5vw,49px);line-height:1.02;letter-spacing:-1.9px}
+  .entry-aside-copy p{max-width:32ch;margin:16px 0 0;color:var(--muted);font-size:13px;line-height:1.65}
+  .entry-benefit{position:relative;z-index:1;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;line-height:1.5}
+  .entry-check{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:900}
+  .entry-form{padding:33px 35px 25px;min-width:0}
+  .entry-mobile-brand{display:none}
+  .entry-form h3{margin:0;color:var(--text);font-size:23px;letter-spacing:-.7px}
+  .entry-intro{margin:7px 0 17px;color:var(--muted);font-size:12px;line-height:1.5}
+  .entry-modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:15px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+  .entry-mode{min-height:37px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+  .entry-mode.active{background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.16)}
+  .entry-social{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #welcomeSocialActions[hidden]{display:none}
+  .entry-provider{display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:var(--card2);color:var(--text);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+  .entry-provider:hover{border-color:var(--accent-line);background:var(--accent-soft);transform:translateY(-1px)}
+  .entry-provider:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  .entry-provider-icon{display:grid;place-items:center;width:20px;height:20px;flex:none;font-size:13px;font-weight:900}
+  .entry-provider-icon.google{color:#4285f4}.entry-provider-icon.github{color:var(--text)}.entry-provider-icon.apple{color:var(--text)}
+  .entry-provider-icon.apple svg{width:16px;height:16px;fill:currentColor}
+  .entry-provider-note{margin:7px 0 0;color:var(--muted2);font-size:9px;line-height:1.35}
+  .entry-microsoft-icon{display:grid;grid-template-columns:repeat(2,7px);grid-template-rows:repeat(2,7px);gap:2px;width:16px;height:16px}
+  .entry-microsoft-icon i:nth-child(1){background:#f25022}.entry-microsoft-icon i:nth-child(2){background:#7fba00}.entry-microsoft-icon i:nth-child(3){background:#00a4ef}.entry-microsoft-icon i:nth-child(4){background:#ffb900}
+  .entry-divider{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted2);font-size:10px;font-weight:650}
+  .entry-divider::before,.entry-divider::after{content:"";height:1px;flex:1;background:var(--line)}
+  .entry-label{display:block;margin:0 0 6px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.45px}
+  .entry-input{width:100%;min-height:42px;margin-bottom:11px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--text);font:inherit;font-size:14px;outline:0}
+  .entry-input:focus{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+  .entry-submit{width:100%;min-height:43px;margin-top:2px}
+  .entry-status{min-height:18px;margin:9px 0 0;color:var(--muted);font-size:10.5px;line-height:1.45}
+  .entry-status:empty{display:none}
+  .entry-guest{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin-top:10px;border:1px solid var(--line);border-radius:11px;background:transparent;color:var(--text);font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+  .entry-guest:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+  .entry-foot{margin:8px 0 0;color:var(--muted2);font-size:9.5px;line-height:1.45;text-align:center}
+  #onboarding.entry-open .onboard-progress{display:none}
+  #onboarding.entry-open .onboard-step:not([hidden]){display:block}
+  @media(max-width:700px){
+    #onboarding.entry-open{padding:10px}
+    #onboarding.entry-open .onboard-card{width:min(520px,100%);max-height:calc(100dvh - 20px);border-radius:20px;overflow:auto}
+    .entry-layout{display:block;min-height:0}
+    .entry-aside{display:none}
+    .entry-form{padding:21px 19px 17px}
+    .entry-mobile-brand{display:flex;align-items:center;gap:9px;margin:0 0 18px}
+    .entry-mobile-brand .mark{width:37px;height:37px;border-radius:11px;overflow:hidden}
+    .entry-mobile-brand .mark svg{display:block;width:37px;height:37px}
+    .entry-mobile-brand b{display:block;font-size:13px;color:var(--text)}
+    .entry-mobile-brand small{display:block;margin-top:2px;font-size:8px;font-weight:800;letter-spacing:1.4px;color:var(--muted2)}
+    .entry-form h3{font-size:21px}
+    .entry-provider{font-size:11px;min-height:40px}
+  }
   .onboard-brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
   .onboard-brand .mark{
     width:44px;height:44px;flex:0 0 auto;border-radius:13px;overflow:hidden;
@@ -2147,16 +2213,64 @@
 <div class="toast" id="toast"></div>
 
 <div class="onboarding" id="onboarding" hidden aria-hidden="true">
-  <div class="onboard-card" role="dialog" aria-modal="true" aria-label="PureStudy setup">
+  <div class="onboard-card" role="dialog" aria-modal="true" aria-label="Welcome to PureStudy">
     <div class="onboard-brand">
       <div class="mark" id="onboardLogo" aria-hidden="true"></div>
       <div><b>PureStudy</b><small>STUDY TIMER</small></div>
     </div>
 
+    <div class="onboard-step entry-step" data-step="0" hidden>
+      <div class="entry-layout">
+        <aside class="entry-aside">
+          <div class="entry-brand">
+            <div class="mark" id="welcomeLogo" aria-hidden="true"></div>
+            <div><b>PureStudy</b><small>FOCUS · GROW · REPEAT</small></div>
+          </div>
+          <div class="entry-aside-copy">
+            <span class="onboard-kicker">A calmer way to study</span>
+            <h2>Small steps. Real progress.</h2>
+            <p>Focus sessions, a plan that makes sense, and a tiny study buddy cheering you on.</p>
+          </div>
+          <div class="entry-benefit"><span class="entry-check" aria-hidden="true">✓</span><span>Start with an account for cloud sync, or keep everything on this device as a guest.</span></div>
+        </aside>
+        <div class="entry-form">
+          <div class="entry-mobile-brand">
+            <div class="mark" id="welcomeLogoMobile" aria-hidden="true"></div>
+            <div><b>PureStudy</b><small>YOUR STUDY SPACE</small></div>
+          </div>
+          <div class="onboard-kicker">Welcome</div>
+          <h3>Start your study space</h3>
+          <p class="entry-intro">Create an account to sync between devices, or continue as a guest. You can choose later in Settings too.</p>
+          <div class="entry-modes" role="group" aria-label="Choose account action">
+            <button type="button" class="entry-mode active" id="welcomeModeSignup" aria-pressed="true">Sign up</button>
+            <button type="button" class="entry-mode" id="welcomeModeSignin" aria-pressed="false">Sign in</button>
+          </div>
+          <div class="entry-social" id="welcomeSocialActions">
+            <button type="button" class="entry-provider" id="welcomeGoogle"><span class="entry-provider-icon google" aria-hidden="true">G</span>Google</button>
+            <button type="button" class="entry-provider" id="welcomeMicrosoft"><span class="entry-microsoft-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Microsoft</button>
+            <button type="button" class="entry-provider" id="welcomeGithub"><span class="entry-provider-icon github" aria-hidden="true">GH</span>GitHub</button>
+            <button type="button" class="entry-provider" id="welcomeApple"><span class="entry-provider-icon apple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.4 1.5c0 1.2-.4 2.2-1.2 3.1-.9 1-2 1.5-3.3 1.5-.1-1.1.4-2.2 1.2-3.1.9-.9 2.4-1.6 3.3-1.5ZM20.4 17.7c-.6 1.3-.9 1.9-1.6 3-1.1 1.6-2.5 3.5-4.4 3.5-1.6 0-2-1-4.2-1s-2.7 1.1-4.3 1C4.1 24.2 2.7 22.4 1.7 20.8c-3-4.4-3.4-9.6-1.5-12.4C1.5 6.4 3.6 5.2 5.6 5.2c2 0 3.3 1 4.9 1s2.6-1 4.9-1c1.8 0 3.7 1 5 2.6-4.4 2.4-3.7 8.6 0 9.9Z"/></svg></span>Apple</button>
+          </div>
+          <p class="entry-provider-note">Social sign-in works after the app owner enables providers in Supabase.</p>
+          <div class="entry-divider"><span>or use email</span></div>
+          <form id="welcomeEmailForm" novalidate>
+            <label class="entry-label" for="welcomeEmail">Email address</label>
+            <input class="entry-input" id="welcomeEmail" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" />
+            <label class="entry-label" for="welcomePassword">Password</label>
+            <input class="entry-input" id="welcomePassword" type="password" maxlength="128" autocomplete="new-password" placeholder="At least 6 characters" />
+            <button type="submit" class="btn primary entry-submit" id="welcomeEmailSubmit">Create account</button>
+          </form>
+          <p class="entry-status" id="welcomeStatus" role="status" aria-live="polite"></p>
+          <button type="button" class="entry-guest" id="welcomeGuest">Continue as guest <span aria-hidden="true">→</span></button>
+          <p class="entry-foot">Guest progress stays on this device. Cloud sync is optional and happens only when you choose it.</p>
+        </div>
+      </div>
+    </div>
+
     <div class="onboard-step" data-step="1">
       <div class="onboard-kicker">Welcome</div>
       <h2 id="onboardTitle">What should Ophilia call you?</h2>
-      <p class="onboard-copy">Enter your name or a username. Ophilia will use it in hellos and pep talks. No account, no cloud — it stays in this app.</p>
+      <p class="onboard-copy">Choose a name or username for greetings and pep talks. You can change it later in Settings.</p>
       <label class="onboard-label" for="onboardName">Your name or username <small>required</small></label>
       <input id="onboardName" class="onboard-input" type="text" maxlength="24" placeholder="e.g. Alex" autocomplete="nickname" required aria-required="true" aria-invalid="false" aria-describedby="onboardNameError" />
       <p class="onboard-error" id="onboardNameError" role="alert" hidden>Enter your name or username to continue.</p>
@@ -2250,6 +2364,7 @@
   /* ============================ state ============================ */
   const KEY = "focusstudy.v1";
   const BACKUP_STATUS_KEY = "purestudy.backup-status.v1";
+  const ENTRY_CHOICE_KEY = "purestudy.entry-choice.v1";
   const APP_VERSION = "2.4.0";
   const FEEDBACK_REPO = "https://github.com/xylocrypt/purestudy-releases";
   const CIRC = 2 * Math.PI * 126;
@@ -4184,6 +4299,69 @@
   let cloudClient = null;
   let cloudUser = null;
   let cloudBusy = false;
+  let welcomeAuthCompleting = false;
+
+  const WELCOME_OAUTH_PENDING_KEY = "purestudy.welcome-oauth-pending.v1";
+
+  function welcomeStatus(message) {
+    const status = $("welcomeStatus");
+    if (status) status.textContent = message;
+  }
+
+  function paintWelcomeControls() {
+    const ready = !!cloudClient;
+    const busy = cloudBusy;
+    ["welcomeEmail", "welcomePassword", "welcomeModeSignup", "welcomeModeSignin", "welcomeEmailSubmit",
+      "welcomeGoogle", "welcomeGithub", "welcomeApple", "welcomeMicrosoft"].forEach(id => {
+      const node = $(id);
+      if (node) node.disabled = !ready || busy || !!cloudUser;
+    });
+    const guest = $("welcomeGuest");
+    if (guest) guest.disabled = busy;
+    const social = $("welcomeSocialActions");
+    if (social) social.hidden = !!window.focusApp;
+    if (!ready && !welcomeStatusText()) {
+      welcomeStatus("Connect to the internet for account sign-in. Guest mode works offline.");
+    }
+  }
+
+  function welcomeStatusText() {
+    const status = $("welcomeStatus");
+    return status ? status.textContent : "";
+  }
+
+  async function finishWelcomeAuthentication(user) {
+    if (!user || welcomeAuthCompleting) return;
+    welcomeAuthCompleting = true;
+    cloudUser = user;
+    try { localStorage.setItem(ENTRY_CHOICE_KEY, "account"); } catch (e) {}
+    paintCloudControls();
+    const wasOnboarded = S.settings.onboarded;
+    try {
+      const { data, error } = await cloudClient.from("cloud_profiles")
+        .select("state, updated_at").eq("user_id", user.id).maybeSingle();
+      if (error) throw error;
+      if (data && data.state && typeof data.state === "object" && !Array.isArray(data.state)) {
+        const savedAt = data.updated_at ? new Date(data.updated_at).toLocaleString() : "unknown time";
+        if (confirm(`Your account already has a PureStudy profile saved (${savedAt}). Load it onto this device? Choose Cancel to keep this device's profile.`)) {
+          localStorage.setItem(KEY, JSON.stringify(deepMerge(defaults(), data.state)));
+          skipUnloadSave = true;
+          location.reload();
+          return;
+        }
+      }
+    } catch (error) {
+      toast("You're signed in. You can try loading your cloud profile later in Settings.");
+    }
+    welcomeAuthCompleting = false;
+    if (wasOnboarded) {
+      closeOnboarding();
+      toast("Signed in. Your local profile is unchanged until you choose to sync.");
+    } else {
+      showOnboardStep(1);
+      toast("Account ready. Finish setting up your study space.");
+    }
+  }
 
   function cloudStatus(message) {
     const status = $("cloudStatus");
@@ -4207,6 +4385,7 @@
     $("cloudLoad").disabled = !ready || !signedIn || cloudBusy;
     $("cloudEmail").disabled = signedIn || cloudBusy;
     $("cloudPassword").disabled = signedIn || cloudBusy;
+    paintWelcomeControls();
   }
 
   async function withCloudBusy(action) {
@@ -4347,6 +4526,27 @@
       });
       if (error) throw error;
     }).catch(error => cloudStatus(`Couldn't start ${label} sign-in: ${error.message || "enable this provider in Supabase first"}`));
+    const startWelcomeOAuth = (provider, label, scopes) => {
+      try { sessionStorage.setItem(WELCOME_OAUTH_PENDING_KEY, "true"); } catch (e) {}
+      withCloudBusy(async () => {
+        welcomeStatus(`Opening ${label} sign-in…`);
+        const { error } = await cloudClient.auth.signInWithOAuth({
+          provider,
+          options: {
+            redirectTo: "https://xylocrypt.github.io/purestudy-releases/app/",
+            ...(scopes ? { scopes } : {})
+          }
+        });
+        if (error) throw error;
+      }).catch(error => {
+        try { sessionStorage.removeItem(WELCOME_OAUTH_PENDING_KEY); } catch (e) {}
+        welcomeStatus(`Couldn't start ${label} sign-in: ${error.message || "enable this provider in Supabase first"}`);
+      });
+    };
+    $("welcomeGoogle").addEventListener("click", () => startWelcomeOAuth("google", "Google"));
+    $("welcomeGithub").addEventListener("click", () => startWelcomeOAuth("github", "GitHub"));
+    $("welcomeApple").addEventListener("click", () => startWelcomeOAuth("apple", "Apple"));
+    $("welcomeMicrosoft").addEventListener("click", () => startWelcomeOAuth("azure", "Microsoft", "email"));
     $("cloudGoogle").addEventListener("click", () => startOAuth("google", "Google"));
     $("cloudGithub").addEventListener("click", () => startOAuth("github", "GitHub"));
     $("cloudApple").addEventListener("click", () => startOAuth("apple", "Apple"));
@@ -4362,16 +4562,32 @@
       cloudClient.auth.onAuthStateChange((_event, session) => {
         cloudUser = session && session.user ? session.user : null;
         paintCloudControls();
-        if (cloudUser) cloudStatus(`Signed in as ${cloudUser.email || "your account"}. Cloud changes happen only when you choose Save or Load.`);
-        else cloudStatus("Sign in to use private cloud sync. Your local profile stays on this device.");
+        let welcomeOAuthPending = false;
+        try { welcomeOAuthPending = sessionStorage.getItem(WELCOME_OAUTH_PENDING_KEY) === "true"; } catch (e) {}
+        let entryChoice = "";
+        try { entryChoice = localStorage.getItem(ENTRY_CHOICE_KEY) || ""; } catch (e) {}
+        if (cloudUser && (welcomeOAuthPending || !entryChoice)) {
+          try { sessionStorage.removeItem(WELCOME_OAUTH_PENDING_KEY); } catch (e) {}
+          setTimeout(() => finishWelcomeAuthentication(cloudUser), 0);
+        } else if (cloudUser) cloudStatus(`Signed in as ${cloudUser.email || "your account"}. Cloud changes happen only when you choose Save or Load.`);
+        else {
+          try { sessionStorage.removeItem(WELCOME_OAUTH_PENDING_KEY); } catch (e) {}
+          cloudStatus("Sign in to use private cloud sync. Your local profile stays on this device.");
+        }
       });
       paintCloudControls();
       cloudClient.auth.getSession().then(({ data, error }) => {
         if (error) throw error;
         cloudUser = data.session && data.session.user ? data.session.user : null;
         paintCloudControls();
-        if (cloudUser) cloudStatus(`Signed in as ${cloudUser.email || "your account"}. Cloud changes happen only when you choose Save or Load.`);
-        else cloudStatus("Sign in to use private cloud sync. Your local profile stays on this device.");
+        let entryChoice = "";
+        try { entryChoice = localStorage.getItem(ENTRY_CHOICE_KEY) || ""; } catch (e) {}
+        if (cloudUser && !entryChoice) finishWelcomeAuthentication(cloudUser);
+        else if (cloudUser) cloudStatus(`Signed in as ${cloudUser.email || "your account"}. Cloud changes happen only when you choose Save or Load.`);
+        else {
+          try { sessionStorage.removeItem(WELCOME_OAUTH_PENDING_KEY); } catch (e) {}
+          cloudStatus("Sign in to use private cloud sync. Your local profile stays on this device.");
+        }
       }).catch(error => cloudStatus(`Couldn't restore your sign-in: ${error.message || "sign in again"}`));
     } catch (error) {
       cloudClient = null;
@@ -5022,9 +5238,12 @@
   function showOnboardStep(step) {
     const box = $("onboarding");
     if (!box) return;
+    box.classList.toggle("entry-open", step === 0);
     box.querySelectorAll(".onboard-step").forEach(s => {
       s.hidden = Number(s.dataset.step) !== step;
     });
+    const progress = box.querySelector(".onboard-progress");
+    if (progress) progress.hidden = step === 0;
     const d1 = $("onboardDot1");
     const d2 = $("onboardDot2");
     if (d1) d1.classList.toggle("on", step === 1);
@@ -5036,6 +5255,7 @@
     const app = document.querySelector(".app");
     if (box) {
       box.classList.remove("show");
+      box.classList.remove("entry-open");
       box.hidden = true;
       box.setAttribute("aria-hidden", "true");
     }
@@ -5045,10 +5265,82 @@
 
   function initOnboarding() {
     const box = $("onboarding");
-    if (!box || S.settings.onboarded) return;
+    let entryChoice = "";
+    try { entryChoice = localStorage.getItem(ENTRY_CHOICE_KEY) || ""; } catch (e) {}
+    if (!box || (S.settings.onboarded && entryChoice)) return;
 
     const logo = $("onboardLogo");
     if (logo) logo.innerHTML = logoSVG(S.settings.logo, 44);
+    const welcomeLogo = $("welcomeLogo");
+    if (welcomeLogo) welcomeLogo.innerHTML = logoSVG(S.settings.logo, 46);
+    const welcomeLogoMobile = $("welcomeLogoMobile");
+    if (welcomeLogoMobile) welcomeLogoMobile.innerHTML = logoSVG(S.settings.logo, 37);
+
+    let welcomeMode = "signup";
+    const welcomeSignupMode = $("welcomeModeSignup");
+    const welcomeSigninMode = $("welcomeModeSignin");
+    const welcomeSubmit = $("welcomeEmailSubmit");
+    const welcomePassword = $("welcomePassword");
+    const setWelcomeMode = mode => {
+      welcomeMode = mode === "signin" ? "signin" : "signup";
+      const signup = welcomeMode === "signup";
+      welcomeSignupMode.classList.toggle("active", signup);
+      welcomeSigninMode.classList.toggle("active", !signup);
+      welcomeSignupMode.setAttribute("aria-pressed", signup ? "true" : "false");
+      welcomeSigninMode.setAttribute("aria-pressed", signup ? "false" : "true");
+      welcomeSubmit.textContent = signup ? "Create account" : "Sign in";
+      welcomePassword.autocomplete = signup ? "new-password" : "current-password";
+      $("welcomeStatus").textContent = "";
+    };
+    welcomeSignupMode.addEventListener("click", () => setWelcomeMode("signup"));
+    welcomeSigninMode.addEventListener("click", () => setWelcomeMode("signin"));
+    $("welcomeGuest").addEventListener("click", () => {
+      if (cloudBusy) return;
+      try { localStorage.setItem(ENTRY_CHOICE_KEY, "guest"); } catch (e) {}
+      if (S.settings.onboarded) closeOnboarding();
+      else showOnboardStep(1);
+      if (S.settings.onboarded) toast("Continuing with your profile on this device.");
+    });
+    $("welcomeEmailForm").addEventListener("submit", ev => {
+      ev.preventDefault();
+      const email = $("welcomeEmail").value.trim();
+      const password = welcomePassword.value;
+      if (!email || !password) {
+        $("welcomeStatus").textContent = "Enter your email and password to continue.";
+        return;
+      }
+      if (!cloudClient) {
+        $("welcomeStatus").textContent = "Connect to the internet to use an account. You can continue as a guest.";
+        return;
+      }
+      withCloudBusy(async () => {
+        $("welcomeStatus").textContent = welcomeMode === "signup" ? "Creating your account…" : "Signing in…";
+        if (welcomeMode === "signup") {
+          const { data, error } = await cloudClient.auth.signUp({
+            email,
+            password,
+            options: { emailRedirectTo: "https://xylocrypt.github.io/purestudy-releases/app/" }
+          });
+          if (error) throw error;
+          if (data.session && data.user) {
+            welcomePassword.value = "";
+            cloudUser = data.user;
+            await finishWelcomeAuthentication(data.user);
+          } else {
+            welcomePassword.value = "";
+            $("welcomeStatus").textContent = "Account created. Check your email to confirm it, then choose Sign in here.";
+          }
+        } else {
+          const { data, error } = await cloudClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          welcomePassword.value = "";
+          cloudUser = data.user;
+          await finishWelcomeAuthentication(data.user);
+        }
+      }).catch(error => {
+        $("welcomeStatus").textContent = `Couldn't continue: ${error.message || "please try again"}`;
+      });
+    });
 
     const accentRow = $("onboardAccents");
     if (accentRow) {
@@ -5151,13 +5443,16 @@
     });
 
     paintOnboardChoices();
+    setWelcomeMode("signup");
     box.hidden = false;
     box.setAttribute("aria-hidden", "false");
     document.body.classList.add("onboarding-open");
     const app = document.querySelector(".app");
     if (app) app.inert = true;
+    const initialStep = entryChoice ? 1 : 0;
+    showOnboardStep(initialStep);
     requestAnimationFrame(() => box.classList.add("show"));
-    if (matchMedia("(pointer:fine)").matches) setTimeout(() => nameInput && nameInput.focus(), 180);
+    if (initialStep === 1 && matchMedia("(pointer:fine)").matches) setTimeout(() => nameInput && nameInput.focus(), 180);
   }
 
   /* ============================ mind map ============================ */
@@ -6795,6 +7090,7 @@
     localStorage.removeItem("purestudy.plan.v1");
     localStorage.removeItem("purestudy.plan.seeded");
     localStorage.removeItem(BACKUP_STATUS_KEY);
+    localStorage.removeItem(ENTRY_CHOICE_KEY);
     S = defaults();
     clearInterval(tick);
     tick = null;
