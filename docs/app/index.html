@@ -1397,6 +1397,144 @@
   }
   body.immersive.light .timer-tool{background:rgba(255,255,255,.65)}
   body.immersive .mini-btn{display:none}
+
+  /* Larger, clearer controls and text on phones. */
+  @media (max-width:620px){
+    body{font-size:15px;padding:14px 14px calc(26px + env(safe-area-inset-bottom));--muted2:#91a1b4}
+    body.light{--muted2:#5f6b7a}
+    .app{gap:16px}
+    .brand span{font-size:11px;letter-spacing:1.4px}
+    .pill{font-size:13px;padding:8px 10px}
+    .pill .ico{font-size:14px}
+    .tabs{gap:4px;padding:5px}
+    .tab{min-height:42px;font-size:12px;line-height:1.2;letter-spacing:0;padding:10px 2px}
+    .tab.active::after{margin-top:4px}
+
+    button{min-height:42px}
+    .card{padding:17px}
+    .card h3{font-size:16px;line-height:1.3}
+    .card p.hint,.hint{font-size:14px;line-height:1.55}
+    .btn,.btn.small,.btn.ghost{min-height:44px;font-size:14px;padding:11px 14px}
+    .btn.small{font-size:13.5px}
+
+    .todo-head label{font-size:12px;letter-spacing:.8px}
+    .todo-count{font-size:12px}
+    .todo-clear{font-size:12px;padding:7px 4px}
+    .todo-form input{font-size:16px;min-height:44px}
+    .todo-form input::placeholder,textarea::placeholder{color:var(--muted)}
+    .todo-add{font-size:13px;min-height:44px;padding:8px 12px}
+    .todo-list{max-height:240px}
+    .todo-item{gap:9px;padding:9px 0}
+    .todo-main{font-size:14px;line-height:1.5;gap:9px}
+    .todo-check{width:20px;height:20px}
+    .todo-priority{width:38px;height:38px;margin:-3px 0 0 -8px}
+    .todo-focus{width:40px;height:40px;font-size:16px}
+    .todo-del{min-width:38px;min-height:38px;font-size:20px}
+    .todo-time{font-size:12px}
+    .todo-empty{font-size:13.5px;line-height:1.55}
+    .todo-subject{font-size:13px;gap:8px}
+    .todo-subject-label,.todo-subject-tag,.todo-subject-edit{font-size:12px}
+    .todo-subject input{font-size:16px;min-height:42px}
+
+    .plan-title{font-size:16px}
+    .plan-progress{font-size:12px}
+    .plan-reset{font-size:12px;padding:7px 4px}
+    .plan-now{font-size:14px;line-height:1.55}
+    .plan-field{font-size:12.5px}
+    .plan-form input,.plan-form select{font-size:16px;min-height:44px;padding:9px 10px}
+    .plan-add,.plan-link,.plan-remove{font-size:13px;min-height:42px;padding:8px 10px}
+    .plan-row{font-size:14px;gap:7px;padding:9px 4px}
+    .plan-row .t{font-size:12px;width:84px}
+    .plan-row .l{line-height:1.45}
+    .plan-row .l small{font-size:12px}
+    .plan-check{width:20px;height:20px}
+    .plan-empty,.subject-empty{font-size:13.5px;line-height:1.55}
+    .subject-row{font-size:14px;gap:4px 10px}
+
+    .sub{font-size:13px;letter-spacing:.2px}
+    .mode-badge{font-size:11px;letter-spacing:1.5px}
+    .controls .btn{min-height:48px}
+    .stat .l{font-size:12px;letter-spacing:.6px}
+    .lvlrow{font-size:13.5px}
+    .lvlrow b{font-size:14px}
+
+    .momentum-label{font-size:11px;letter-spacing:.8px}
+    .momentum-count{font-size:12.5px}
+    .momentum-foot{font-size:13px;line-height:1.5}
+    .exam-badge{font-size:12.5px;padding:7px 10px}
+    .coach{padding:13px 14px}
+    .coach-label{font-size:11px;letter-spacing:.8px}
+    .coach-next{font-size:12px;min-height:40px}
+    .coach-text{font-size:14px;line-height:1.55}
+    .coach-pick{font-size:13px;min-height:42px;padding:8px 11px}
+    .focus-task-label{font-size:10px;letter-spacing:.5px}
+    .focus-task b{font-size:13px}
+
+    .field{padding:12px 0;gap:14px}
+    .field label{font-size:14px;line-height:1.4}
+    .field small{font-size:12.5px;line-height:1.45}
+    .field input[type=number]{font-size:16px;min-height:44px}
+    .entry{padding:12px;gap:10px}
+    .entry .txt{font-size:14.5px;line-height:1.55}
+    .entry .date{font-size:12px;letter-spacing:.2px}
+    .empty{font-size:14px}
+    textarea{font-size:16px;line-height:1.5}
+
+    .music-now{font-size:14px}
+    .track{min-height:90px;padding:13px}
+    .t-name{font-size:14px}
+    .t-desc{font-size:12px;line-height:1.4}
+    .map-tools .btn{font-size:13px;min-height:42px}
+    .map-hint,.map-foot{font-size:12px}
+    .map-note-preview .mnp-label{font-size:10px;letter-spacing:.8px}
+    .map-note-preview .mnp-text{font-size:13px;line-height:1.5;max-height:72px}
+
+    .buddy-name{font-size:14px}
+    .pet-choice{min-height:76px;padding:8px 5px}
+    .pet-choice-name{font-size:12px}
+    .pet-special{font-size:10px}
+    .logo-choice{min-height:54px;padding:9px}
+    .logo-choice .name{font-size:12px}
+    .logo-choice .name b{font-size:13px}
+    .logo-choice .name span{font-size:11px}
+
+    .feedback-kind{font-size:13px;min-height:42px}
+    .feedback-label{font-size:12px;letter-spacing:.4px}
+    .feedback-label small{font-size:11px}
+    .feedback-input,.feedback-textarea{font-size:16px;line-height:1.5}
+    .feedback-check{font-size:13px;line-height:1.5}
+    .feedback-note,.feedback-contact{font-size:12.5px;line-height:1.55}
+    .feedback-browse{font-size:13px}
+
+    .timer-tool{width:42px;height:42px}
+
+    .greeting{font-size:13px;gap:8px}
+    .greeting b{font-size:14px}
+    .onboard-copy{font-size:14px;line-height:1.6}
+    .onboard-label{font-size:12px}
+    .onboard-label small{font-size:11px}
+    .onboard-foot{font-size:12.5px;line-height:1.55}
+    .onboard-brand small{font-size:10.5px;letter-spacing:1.6px}
+    .onboard-subhead{font-size:12px;letter-spacing:.4px}
+    .theme-choice{font-size:14px;min-height:46px}
+    footer{font-size:12px;line-height:1.5;color:var(--muted)}
+    footer b{color:var(--text)}
+    footer .credit{font-size:11px;letter-spacing:.2px;color:var(--muted2)}
+  }
+
+  @media (max-width:380px){
+    .tab{font-size:11px;padding:9px 1px}
+    .brand h1{font-size:15px}
+    .plan-row .t{width:76px}
+    .plan-row{gap:5px}
+    .plan-link,.plan-remove{padding:7px 8px}
+    .plan-row{display:grid;grid-template-columns:20px minmax(0,1fr) auto auto;align-items:center}
+    .plan-row .plan-check{grid-column:1;grid-row:1/3}
+    .plan-row .t{grid-column:2;grid-row:1;width:auto}
+    .plan-row .l{grid-column:2;grid-row:2}
+    .plan-row .plan-link{grid-column:3;grid-row:1/3}
+    .plan-row .plan-remove{grid-column:4;grid-row:1/3}
+  }
 </style>
 </head>
 <body>
