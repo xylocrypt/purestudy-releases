@@ -1472,15 +1472,50 @@
 
   /* Larger, clearer controls and text on phones. */
   @media (max-width:620px){
-    body{font-size:15px;padding:14px 14px calc(26px + env(safe-area-inset-bottom));--muted2:#91a1b4}
+    body{font-size:15px;padding:14px 14px calc(104px + env(safe-area-inset-bottom));--muted2:#91a1b4}
     body.light{--muted2:#5f6b7a}
-    .app{gap:16px}
+    .app{gap:13px}
     .brand span{font-size:11px;letter-spacing:1.4px}
     .pill{font-size:13px;padding:8px 10px}
     .pill .ico{font-size:14px}
-    .tabs{gap:4px;padding:5px}
-    .tab{min-height:42px;font-size:12px;line-height:1.2;letter-spacing:0;padding:10px 2px}
-    .tab.active::after{margin-top:4px}
+    .tabs{
+      position:fixed;z-index:40;left:50%;bottom:calc(9px + env(safe-area-inset-bottom));
+      transform:translateX(-50%);width:min(calc(100vw - 24px),470px);
+      grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;
+      padding:6px;border:1px solid var(--line);border-radius:18px;
+      background:var(--card);box-shadow:0 10px 32px rgba(0,0,0,.34);
+    }
+    .tab{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+      min-width:0;min-height:54px;padding:5px 1px;border-radius:12px;
+      font-size:9.5px;line-height:1.05;letter-spacing:0;white-space:normal;
+    }
+    .tab::before{display:block;width:auto;flex:none;color:var(--muted2);font-size:16px;line-height:1}
+    .tab[data-tab="focus"]::before{content:"◎"}
+    .tab[data-tab="stats"]::before{content:"▥"}
+    .tab[data-tab="music"]::before{content:"♪"}
+    .tab[data-tab="mindmap"]::before{content:"◇"}
+    .tab[data-tab="journal"]::before{content:"✎"}
+    .tab[data-tab="settings"]::before{content:"⚙"}
+    .tab.active{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+    .tab.active::before{color:var(--accent)}
+    .tab.active::after{display:none}
+
+    #panel-focus.active{gap:12px}
+    #panel-focus .focus-side,#panel-focus .focus-main{display:contents}
+    #panel-focus .greeting{order:0}
+    #panel-focus .exam-badge{order:1}
+    #panel-focus .timer-card{order:2;padding:24px 16px 18px;border-radius:22px;gap:14px}
+    #panel-focus .focus-main>.grid{order:3}
+    #panel-focus .task-card{order:4}
+    #panel-focus .buddy{order:5}
+    #panel-focus .momentum{order:6}
+    #panel-focus .coach{order:7}
+    #panel-focus .plan-card{order:8}
+    #panel-focus .focus-main>footer{order:9}
+    .dial{width:min(72vw,270px);height:auto;aspect-ratio:1;max-width:none;max-height:none}
+    .timer-card .controls .btn{min-height:52px}
+    .panel{gap:13px}
 
     button{min-height:42px}
     .card{padding:17px}
@@ -1652,7 +1687,7 @@
     <a href="https://github.com/xylocrypt/purestudy-releases/releases/tag/v2.4" target="_blank" rel="noopener">Get it →</a>
   </aside>
 
-  <nav class="tabs">
+  <nav class="tabs" aria-label="Main navigation">
     <button class="tab active" data-tab="focus">Focus</button>
     <button class="tab" data-tab="stats">Stats</button>
     <button class="tab" data-tab="music">Music</button>
@@ -4191,6 +4226,12 @@
       exportedAt: new Date().toISOString(),
       state: S
     };
+    const fileName = `purestudy-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    try {
+      if (window.PureStudyNative && typeof window.PureStudyNative.saveBackup === "function") {
+        if (window.PureStudyNative.saveBackup(fileName, JSON.stringify(payload, null, 2))) return;
+      }
+    } catch (e) {}
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -4205,6 +4246,12 @@
     paintBackupStatus();
     toast("Backup exported. Keep it somewhere safe.");
   }
+
+  window.addEventListener("purestudy:backup-saved", () => {
+    try { localStorage.setItem(BACKUP_STATUS_KEY, JSON.stringify({ action: "exported", at: new Date().toISOString() })); } catch (e) {}
+    paintBackupStatus();
+    toast("Backup exported. Keep it somewhere safe.");
+  });
 
   function paintBackupStatus() {
     const status = $("backupStatus");
